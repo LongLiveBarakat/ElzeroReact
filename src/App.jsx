@@ -6,7 +6,6 @@ import Footer from "./components/layout/Footer";
 import courses from "./data/courses";
 import Stats from "./components/CoursesStats";
 import Counter from "./components/Counter";
-import NamePreview from "./components/NamePreview";
 
 function App() {
   const [search, setSearch] = useState("");
@@ -68,7 +67,6 @@ function App() {
           })}
         </div>
         <Counter />
-        <NamePreview />
       </main>
       <Footer />
     </>
