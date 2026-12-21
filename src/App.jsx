@@ -9,60 +9,80 @@ import Counter from "./components/Counter";
 
 function App() {
   const [search, setSearch] = useState("");
+
   const [typeFilter, setTypeFilter] = useState("all");
 
-  const filteredCourses = courses.filter(
-    (course) => course.title.toLowerCase().includes(search.toLowerCase()) // css Include ht ? No
+  const [specialOnly, setSpecialOnly] = useState(false);
+
+  const filteredCourses = courses.filter((course) =>
+    course.title.toLowerCase().includes(search.toLowerCase())
   );
 
-  const typeFilteredCourses = filteredCourses.filter((course) => {
+  const typeFilterdCourses = filteredCourses.filter((course) => {
     if (typeFilter === "free") {
-      return course.price === 0;
+      return course.price === 0; // True || False And Function End
     }
+
     if (typeFilter === "paid") {
-      return course.price > 0;
+      return course.price > 0; // True || False And Function End
     }
-    if (typeFilter === "all") {
-      return true;
+
+    return true;
+  });
+
+  const displayedCourses = typeFilterdCourses.filter((course) => {
+    if (specialOnly) {
+      return course.isSpecial;
     }
-    if (typeFilter === "special") {
-      return course.isSpecial === true;
-    }
+
+    return true;
   });
 
   return (
     <>
       <Header />
       <main>
-        <Stats courses={typeFilteredCourses} />
+        <Stats courses={displayedCourses} />
 
         <div className="courses-search">
           <label className="courses-search-label" htmlFor="search">
             Search Courses
           </label>
 
-          <input
-            className="courses-search-input"
-            type="text"
-            id="search"
-            placeholder="Enter Course Title"
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-          />
+          <div className="courses-search-controls">
+            <input
+              className="courses-search-input"
+              type="text"
+              id="search"
+              placeholder="Enter Course Title"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+            />
+
+            <select
+              className="courses-search-select"
+              aria-label="Filter Courses By Price"
+              value={typeFilter}
+              onChange={(event) => setTypeFilter(event.target.value)}
+            >
+              <option value="all">All Courses</option>
+              <option value="free">Free Courses</option>
+              <option value="paid">Paid Courses</option>
+            </select>
+
+            <label className="courses-special-filter">
+              <input
+                type="checkbox"
+                checked={specialOnly}
+                onChange={(event) => setSpecialOnly(event.target.checked)}
+              />
+              Special Courses Only
+            </label>
+          </div>
         </div>
 
-        <select
-          value={typeFilter}
-          onChange={(event) => setTypeFilter(event.target.value)} // when the user selects a filter option, update the state with the selected value
-        >
-          <option value="all">All Courses</option>
-          <option value="special">Special Courses</option>
-          <option value="free">Free Courses</option>
-          <option value="paid">Paid Courses</option>
-        </select>
-
         <div className="courses" id="courses">
-          {typeFilteredCourses.map((course) => {
+          {displayedCourses.map((course) => {
             return <CourseCard key={course.id} {...course} />;
           })}
         </div>
