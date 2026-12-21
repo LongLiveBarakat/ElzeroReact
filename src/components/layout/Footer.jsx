@@ -5,7 +5,7 @@ function Footer() {
 
   return (
     <footer className="site-footer">
-      <strong>Elzero Web School</strong>
+      <strong>Teach Me Web School</strong>
       <p>Learn. Practice. Build.</p>
       <small>© {year} — All Rights Reserved</small>
     </footer>

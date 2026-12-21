@@ -6,7 +6,7 @@ function Header() {
     <header className="site-header">
       <div>
         <a className="site-logo" href="/">
-          Elzero Web School
+          Teach Me
         </a>
       </div>
 
