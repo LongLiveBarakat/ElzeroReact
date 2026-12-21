@@ -26,6 +26,9 @@ function App() {
     if (typeFilter === "all") {
       return true;
     }
+    if (typeFilter === "special") {
+      return course.isSpecial === true;
+    }
   });
 
   return (
@@ -54,6 +57,7 @@ function App() {
           onChange={(event) => setTypeFilter(event.target.value)} // when the user selects a filter option, update the state with the selected value
         >
           <option value="all">All Courses</option>
+          <option value="special">Special Courses</option>
           <option value="free">Free Courses</option>
           <option value="paid">Paid Courses</option>
         </select>

@@ -9,8 +9,15 @@ function Stats({ courses }) {
     return (course.price ?? 0) === 0;
   }).length;
 
+  const paidCourses = courses.filter((course) => {
+    return course.price > 0;
+  }).length;
+
   const specialCourses = courses.filter((course) => {
     return course.isSpecial === true;
+  }).length;
+  const nonSpecialCourses = courses.filter((course) => {
+    return course.isSpecial === false;
   }).length;
 
   return (
@@ -20,12 +27,20 @@ function Stats({ courses }) {
         <p>Total Courses</p>
       </div>
       <div className="course-stats-item">
+        <span>{paidCourses}</span>
+        <p>paid Courses</p>
+      </div>
+      <div className="course-stats-item">
         <span>{freeCourses}</span>
         <p>Free Courses</p>
       </div>
       <div className="course-stats-item">
         <span>{specialCourses}</span>
         <p>Special Courses</p>
+      </div>
+      <div className="course-stats-item">
+        <span>{nonSpecialCourses}</span>
+        <p>Non Special Courses</p>
       </div>
     </div>
   );
