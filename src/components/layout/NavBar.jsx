@@ -1,9 +1,11 @@
+import { Link } from "react-router";
+
 function NavBar() {
   return (
     <nav className="site-nav">
-      <a href="#home">Home</a>
-      <a href="#courses">Courses</a>
-      <a href="#about">About</a>
+      <Link to="/about">About</Link>
+      <Link to="/courses">Courses</Link>
+      <Link to="/register">Register</Link>
     </nav>
   );
 }

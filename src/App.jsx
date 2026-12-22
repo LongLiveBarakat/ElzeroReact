@@ -7,6 +7,10 @@ import courses from "./data/courses";
 import Stats from "./components/CoursesStats";
 import Counter from "./components/Counter";
 import CoursesFilter from "./components/CoursesFilter";
+import { Routes, Route } from "react-router";
+import About from "./pages/About";
+import Courses from "./pages/Courses";
+import Register from "./pages/Register";
 
 function App() {
   const [search, setSearch] = useState("");
@@ -42,6 +46,12 @@ function App() {
     <>
       <Header />
       <main>
+        <Routes>
+          <Route path="/about" element={<About />} />
+          <Route path="/courses" element={<Courses />} />
+          <Route path="/register" element={<Register />} />
+        </Routes>
+
         <Stats courses={allFilteredCourses} />
 
         <CoursesFilter
