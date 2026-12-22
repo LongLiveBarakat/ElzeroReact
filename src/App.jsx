@@ -14,35 +14,59 @@ function App() {
 
   const [specialOnly, setSpecialOnly] = useState(false);
 
+  const allFilteredCourses = courses.filter((course) => {
+    if (!course.title.toLowerCase().includes(search.toLowerCase())) {
+      return false;
+    }
+
+    if (course.price !== 0 && typeFilter === "free") {
+      return false;
+    }
+    // React course is free
+    // first conditoin: price is not 0 ( no because it is free so it equals 0 )
+    // second condition: typefilter is free ( yes )
+    //
+
+    if (course.price === 0 && typeFilter === "paid") {
+      return false;
+    }
+
+    if (specialOnly && !course.isSpecial) {
+      return false;
+    }
+
+    return true;
+  });
+
   const filteredCourses = courses.filter((course) =>
     course.title.toLowerCase().includes(search.toLowerCase())
   );
 
-  const typeFilterdCourses = filteredCourses.filter((course) => {
-    if (typeFilter === "free") {
-      return course.price === 0; // True || False And Function End
-    }
+  // const typeFilterdCourses = filteredCourses.filter((course) => {
+  //   if (typeFilter === "free") {
+  //     return course.price === 0; // True || False And Function End
+  //   }
 
-    if (typeFilter === "paid") {
-      return course.price > 0; // True || False And Function End
-    }
+  //   if (typeFilter === "paid") {
+  //     return course.price > 0; // True || False And Function End
+  //   }
 
-    return true;
-  });
+  //   return true;
+  // });
 
-  const displayedCourses = typeFilterdCourses.filter((course) => {
-    if (specialOnly) {
-      return course.isSpecial;
-    }
+  // const displayedCourses = typeFilterdCourses.filter((course) => {
+  //   if (specialOnly) {
+  //     return course.isSpecial;
+  //   }
 
-    return true;
-  });
+  //   return true;
+  // });
 
   return (
     <>
       <Header />
       <main>
-        <Stats courses={displayedCourses} />
+        <Stats courses={allFilteredCourses} />
 
         <div className="courses-search">
           <label className="courses-search-label" htmlFor="search">
@@ -82,7 +106,7 @@ function App() {
         </div>
 
         <div className="courses" id="courses">
-          {displayedCourses.map((course) => {
+          {allFilteredCourses.map((course) => {
             return <CourseCard key={course.id} {...course} />;
           })}
         </div>
