@@ -22,10 +22,6 @@ function App() {
     if (course.price !== 0 && typeFilter === "free") {
       return false;
     }
-    // React course is free
-    // first conditoin: price is not 0 ( no because it is free so it equals 0 )
-    // second condition: typefilter is free ( yes )
-    //
 
     if (course.price === 0 && typeFilter === "paid") {
       return false;
@@ -41,27 +37,6 @@ function App() {
   const filteredCourses = courses.filter((course) =>
     course.title.toLowerCase().includes(search.toLowerCase())
   );
-
-  // const typeFilterdCourses = filteredCourses.filter((course) => {
-  //   if (typeFilter === "free") {
-  //     return course.price === 0; // True || False And Function End
-  //   }
-
-  //   if (typeFilter === "paid") {
-  //     return course.price > 0; // True || False And Function End
-  //   }
-
-  //   return true;
-  // });
-
-  // const displayedCourses = typeFilterdCourses.filter((course) => {
-  //   if (specialOnly) {
-  //     return course.isSpecial;
-  //   }
-
-  //   return true;
-  // });
-
   return (
     <>
       <Header />
@@ -102,6 +77,17 @@ function App() {
               />
               Special Courses Only
             </label>
+            <button
+              type="button"
+              onClick={() => {
+                setSearch("");
+                setTypeFilter("all");
+                setSpecialOnly(false);
+              }}
+              disabled={search === "" && typeFilter === "all" && !specialOnly}
+            >
+              Reset Filters
+            </button>
           </div>
         </div>
 
