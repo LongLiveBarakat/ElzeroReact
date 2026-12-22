@@ -7,7 +7,6 @@
     padding: 24px max(24px, calc((100% - 1152px) / 2));
     background-color: #0f172a;
     border-bottom: 3px solid #2563eb;
-    width: 100%;
 }
 
 .site-logo {
