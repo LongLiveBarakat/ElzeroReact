@@ -6,6 +6,7 @@ import Footer from "./components/layout/Footer";
 import courses from "./data/courses";
 import Stats from "./components/CoursesStats";
 import Counter from "./components/Counter";
+import CoursesFilter from "./components/CoursesFilter";
 
 function App() {
   const [search, setSearch] = useState("");
@@ -43,53 +44,14 @@ function App() {
       <main>
         <Stats courses={allFilteredCourses} />
 
-        <div className="courses-search">
-          <label className="courses-search-label" htmlFor="search">
-            Search Courses
-          </label>
-
-          <div className="courses-search-controls">
-            <input
-              className="courses-search-input"
-              type="text"
-              id="search"
-              placeholder="Enter Course Title"
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-            />
-
-            <select
-              className="courses-search-select"
-              aria-label="Filter Courses By Price"
-              value={typeFilter}
-              onChange={(event) => setTypeFilter(event.target.value)}
-            >
-              <option value="all">All Courses</option>
-              <option value="free">Free Courses</option>
-              <option value="paid">Paid Courses</option>
-            </select>
-
-            <label className="courses-special-filter">
-              <input
-                type="checkbox"
-                checked={specialOnly}
-                onChange={(event) => setSpecialOnly(event.target.checked)}
-              />
-              Special Courses Only
-            </label>
-            <button
-              type="button"
-              onClick={() => {
-                setSearch("");
-                setTypeFilter("all");
-                setSpecialOnly(false);
-              }}
-              disabled={search === "" && typeFilter === "all" && !specialOnly}
-            >
-              Reset Filters
-            </button>
-          </div>
-        </div>
+        <CoursesFilter
+          search={search}
+          setSearch={setSearch}
+          typeFilter={typeFilter}
+          setTypeFilter={setTypeFilter}
+          specialOnly={specialOnly}
+          setSpecialOnly={setSpecialOnly}
+        />
 
         <div className="courses" id="courses">
           {allFilteredCourses.map((course) => {
