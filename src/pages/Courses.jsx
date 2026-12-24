@@ -1,9 +1,8 @@
 import { useState } from "react";
-import CourseCard from "../components/CourseCard";
+import CourseCard from "../components/Courses/Card";
 import courses from "../data/courses";
-import Stats from "../components/CoursesStats";
-import Counter from "../components/Counter";
-import CoursesFilter from "../components/CoursesFilter";
+import Stats from "../components/Courses/Stats";
+import CoursesFilter from "../components/Courses/Filter";
 import "./courses.css";
 
 function Courses() {
@@ -42,7 +41,6 @@ function Courses() {
           return <CourseCard key={course.id} {...course} />;
         })}
       </div>
-      <Counter />
     </>
   );
 }

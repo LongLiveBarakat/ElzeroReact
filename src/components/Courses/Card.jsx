@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function CourseCard({
+function Card({
   id,
   title,
   lessons,
@@ -46,4 +46,4 @@ function CourseCard({
   );
 }
 
-export default CourseCard;
+export default Card;

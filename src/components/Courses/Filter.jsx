@@ -1,4 +1,4 @@
-function CoursesFilter({
+function Filter({
   search,
   setSearch,
   typeFilter,
@@ -57,4 +57,4 @@ function CoursesFilter({
   );
 }
 
-export default CoursesFilter;
+export default Filter;

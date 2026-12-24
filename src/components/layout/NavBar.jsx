@@ -1,12 +1,12 @@
-import { Link } from "react-router";
-
-function NavBar() {
+import { NavLink } from "react-router";
+function Navbar() {
   return (
     <nav className="site-nav">
-      <Link to="/about">About</Link>
-      <Link to="/courses">Courses</Link>
-      <Link to="/register">Register</Link>
+      <NavLink to="/">Home</NavLink>
+      <NavLink to="/about">About</NavLink>
+      <NavLink to="/courses">Courses</NavLink>
+      <NavLink to="/register">Register</NavLink>
     </nav>
   );
 }
-export default NavBar;
+export default Navbar;
