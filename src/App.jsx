@@ -1,6 +1,5 @@
 // Import Layout
-import Header from "./components/layout/Header";
-import Footer from "./components/layout/Footer";
+import MasterLayout from "./components/layout/MasterLayout";
 
 // Import Pages
 import { Routes, Route } from "react-router";
@@ -9,22 +8,23 @@ import About from "./pages/About";
 import Register from "./pages/Register";
 import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
+import EmptyLayout from "./components/layout/EmptyLayout";
 
 function App() {
   return (
     <>
-      <Header />
-      <main>
-        <Routes>
+      <Routes>
+        <Route element={<MasterLayout />}>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/courses" element={<Courses />} />
           <Route path="/register" element={<Register />} />
+        </Route>
 
+        <Route element={<EmptyLayout />}>
           <Route path="*" element={<NotFound />} />
-        </Routes>
-      </main>
-      <Footer />
+        </Route>
+      </Routes>
     </>
   );
 }
