@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Link } from "react-router";
 
 function Card({
   id,
@@ -6,15 +6,14 @@ function Card({
   lessons,
   price = 0,
   challenges,
-  description,
   isSpecial = false,
   children,
 }) {
-  const [isVisible, setVisible] = useState(false);
-
   return (
     <div className="course-card" id={`card-${id}`}>
-      <h3>{title}</h3>
+      <h3>
+        #{id} - {title}
+      </h3>
       <p className="lessons-count">
         {lessons === undefined ? "No Lessons" : `Lesssons Count: ${lessons}`}
       </p>
@@ -28,18 +27,10 @@ function Card({
       </div>
       {isSpecial && <span className="special">Special</span>}
 
-      {description && (
-        <button
-          className="description-toggle"
-          type="button"
-          onClick={() => setVisible(!isVisible)}
-          aria-expanded={isVisible}
-        >
-          {isVisible ? "Hide Description" : "Show Description"}
-        </button>
-      )}
-
-      {isVisible && <p className="course-description">{description}</p>}
+      <Link to={`/courses/${id}`} className="description-toggle">
+        {" "}
+        View Course{" "}
+      </Link>
 
       {children}
     </div>
