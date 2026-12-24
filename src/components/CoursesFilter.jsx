@@ -1,5 +1,3 @@
-import "./courses-filter.css";
-
 function CoursesFilter({
   search,
   setSearch,

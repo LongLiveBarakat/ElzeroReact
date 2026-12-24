@@ -1,5 +1,4 @@
 import { useState } from "react";
-import "./counter.css";
 
 function Counter() {
   const [count, setCount] = useState(0);

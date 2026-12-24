@@ -1,5 +1,3 @@
-import "./course-states.css";
-
 function Stats({ courses }) {
   const totalCourses = courses.length;
 
