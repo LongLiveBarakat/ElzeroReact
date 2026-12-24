@@ -14,6 +14,11 @@ function CourseDetails() {
       </div>
     );
   }
+  const courseIndex = courses.findIndex((course) => course.id === Number(id));
+
+  const prevCourse = courses[courseIndex - 1];
+  const nextCourse = courses[courseIndex + 1];
+
   const {
     title,
     description,
@@ -29,7 +34,9 @@ function CourseDetails() {
     <article className="course-details">
       <div className="course-details-header">
         <div className="course-details-badges">
-          <span className="course-details-level">{level}</span>
+          <span className="course-details-level" data-level={level}>
+            {level}
+          </span>
           {isSpecial && (
             <span className="course-details-special">Special Course</span>
           )}
@@ -64,6 +71,33 @@ function CourseDetails() {
           <p>{requirements}</p>
         </section>
       </div>
+
+      <nav className="course-details-nav" aria-label="Course navigation">
+        {prevCourse ? (
+          <Link
+            to={`/courses/${prevCourse.id}`}
+            className="course-details-nav-item course-details-nav-prev"
+          >
+            Previous Course: {prevCourse.title}
+          </Link>
+        ) : (
+          <span className="course-details-nav-item course-details-nav-prev course-details-nav-disabled">
+            No Previous Courses
+          </span>
+        )}
+        {nextCourse ? (
+          <Link
+            to={`/courses/${nextCourse.id}`}
+            className="course-details-nav-item course-details-nav-next"
+          >
+            Next Course: {nextCourse.title}
+          </Link>
+        ) : (
+          <span className="course-details-nav-item course-details-nav-next course-details-nav-disabled">
+            No Next Courses
+          </span>
+        )}
+      </nav>
     </article>
   );
 }

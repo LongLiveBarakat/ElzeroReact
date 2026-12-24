@@ -8,6 +8,7 @@ const courses = [
     description: "HTML course detailed description",
     challenges: "No",
     description: "HTML course description",
+    level: "beginner",
   },
   {
     id: 2,
@@ -17,6 +18,7 @@ const courses = [
     isSpecial: false,
     challenges: "Yes",
     description: "CSS course description",
+    level: "beginner",
   },
   {
     id: 3,
@@ -26,6 +28,7 @@ const courses = [
     isSpecial: true,
     challenges: "Yes",
     description: "JS course description",
+    level: "entermediate",
   },
   {
     id: 4,
@@ -35,6 +38,7 @@ const courses = [
     description: "React course description",
     isSpecial: true,
     challenges: "Yes",
+    level: "entermediate",
   },
   {
     id: 5,
@@ -44,6 +48,7 @@ const courses = [
     description: "Next course description",
     isSpecial: true,
     challenges: "Yes",
+    level: "advanced",
   },
 ];
 
