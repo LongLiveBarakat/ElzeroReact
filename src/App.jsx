@@ -1,74 +1,26 @@
-import { useState } from "react";
 import "./App.css";
-import CourseCard from "./components/CourseCard";
+
+// Import Layout
 import Header from "./components/layout/Header";
 import Footer from "./components/layout/Footer";
-import courses from "./data/courses";
-import Stats from "./components/CoursesStats";
-import Counter from "./components/Counter";
-import CoursesFilter from "./components/CoursesFilter";
+
+// Import Pages
 import { Routes, Route } from "react-router";
-import About from "./pages/About";
 import Courses from "./pages/Courses";
+import About from "./pages/About";
 import Register from "./pages/Register";
 
 function App() {
-  const [search, setSearch] = useState("");
-
-  const [typeFilter, setTypeFilter] = useState("all");
-
-  const [specialOnly, setSpecialOnly] = useState(false);
-
-  const allFilteredCourses = courses.filter((course) => {
-    if (!course.title.toLowerCase().includes(search.toLowerCase())) {
-      return false;
-    }
-
-    if (course.price !== 0 && typeFilter === "free") {
-      return false;
-    }
-
-    if (course.price === 0 && typeFilter === "paid") {
-      return false;
-    }
-
-    if (specialOnly && !course.isSpecial) {
-      return false;
-    }
-
-    return true;
-  });
-
-  const filteredCourses = courses.filter((course) =>
-    course.title.toLowerCase().includes(search.toLowerCase())
-  );
   return (
     <>
       <Header />
       <main>
         <Routes>
+          <Route path="/" element={<h1>Home Page</h1>} />
           <Route path="/about" element={<About />} />
           <Route path="/courses" element={<Courses />} />
           <Route path="/register" element={<Register />} />
         </Routes>
-
-        <Stats courses={allFilteredCourses} />
-
-        <CoursesFilter
-          search={search}
-          setSearch={setSearch}
-          typeFilter={typeFilter}
-          setTypeFilter={setTypeFilter}
-          specialOnly={specialOnly}
-          setSpecialOnly={setSpecialOnly}
-        />
-
-        <div className="courses" id="courses">
-          {allFilteredCourses.map((course) => {
-            return <CourseCard key={course.id} {...course} />;
-          })}
-        </div>
-        <Counter />
       </main>
       <Footer />
     </>
