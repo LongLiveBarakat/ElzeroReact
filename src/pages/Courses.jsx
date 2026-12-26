@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import CourseCard from "../components/Courses/Card";
 import courses from "../data/courses";
 import Stats from "../components/Courses/Stats";
@@ -7,10 +7,12 @@ import "./courses.css";
 
 function Courses() {
   const [search, setSearch] = useState("");
-
   const [typeFilter, setTypeFilter] = useState("all");
-
   const [specialOnly, setSpecialOnly] = useState(false);
+
+  useEffect(() => {
+    document.title = search === "" ? "Courses" : `search for ${search}`;
+  }, [search]);
 
   const allFilteredCourses = courses.filter((course) => {
     if (!course.title.toLowerCase().includes(search.toLowerCase()))
