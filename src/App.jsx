@@ -11,6 +11,7 @@ import NotFound from "./pages/NotFound";
 import CourseDetails from "./pages/CourseDetails";
 import EmptyLayout from "./components/layout/EmptyLayout";
 import Users from "./pages/Users";
+import Login from "./pages/Login";
 
 function App() {
   return (
@@ -23,6 +24,7 @@ function App() {
           <Route path="/courses/:id" element={<CourseDetails />} />
           <Route path="/register" element={<Register />} />
           <Route path="/users" element={<Users />} />
+          <Route path="/login" element={<Login />} />
         </Route>
 
         <Route element={<EmptyLayout />}>
