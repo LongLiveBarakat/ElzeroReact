@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+
 function Stats({ courses }) {
   const totalCourses = courses.length;
 
@@ -12,6 +14,10 @@ function Stats({ courses }) {
   const specialCourses = courses.filter((course) => {
     return course.isSpecial === true;
   }).length;
+
+  useEffect(() => {
+    document.title = `Total ${totalCourses}`;
+  }, [totalCourses]);
 
   return (
     <div className="course-stats">
