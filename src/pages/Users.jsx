@@ -1,37 +1,20 @@
 import { useEffect, useState } from "react";
+import "./users.css";
 
 function Users() {
   const [users, setUsers] = useState([]);
-
   const [isLoading, setIsLoading] = useState(true);
-
   const [error, setError] = useState("");
 
   useEffect(() => {
     fetch("https://fooapi.com/api/users")
       .then((res) => {
-        // console.log(res);
-
-        // If Response Is Not Ok
-        // eslint-disable-next-line no-constant-condition
-        if (!res.ok) {
-          // Create Error Object
-          throw new Error("Failed To Load Users");
-        }
-
+        if (!res.ok) throw new Error("Failed To Load Users");
         return res.json();
       })
 
       .then((data) => setUsers(data.data))
-
-      .catch((problem) => {
-        console.log(problem);
-        console.log(typeof problem);
-        console.log(problem.message);
-
-        setError(problem.message);
-      })
-
+      .catch((problem) => setError(problem.message))
       .finally(() => setIsLoading(false));
   }, []);
 
@@ -43,13 +26,27 @@ function Users() {
 
       {error && <p>Error: {error}</p>}
 
-      <div>
+      {!isLoading && !error && users.length === 0 && <p>No Users To Show</p>}
+
+      <div className="users-grid">
         {users.map((user) => (
-          <div key={user.id}>
-            <h2>{user.name}</h2>
-            <p>Age: {user.age}</p>
-            <p>Gender: {user.gender}</p>
-          </div>
+          <article className="user-card" key={user.id}>
+            <div className="user-card-header">
+              <h2 className="user-card-name">
+                {user.name} {user.lastname}
+              </h2>
+            </div>
+            <dl className="user-card-details">
+              <div className="user-card-detail">
+                <dt>Age</dt>
+                <dd>{user.age}</dd>
+              </div>
+              <div className="user-card-detail">
+                <dt>Gender</dt>
+                <dd>{user.gender}</dd>
+              </div>
+            </dl>
+          </article>
         ))}
       </div>
     </>
