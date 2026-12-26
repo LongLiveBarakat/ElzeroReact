@@ -5,24 +5,50 @@ function Users() {
 
   const [isLoading, setIsLoading] = useState(true);
 
+  const [error, setError] = useState("");
+
   useEffect(() => {
-    fetch("https://dummyjson.com/users")
-      .then((Response) => Response.json())
-      .then((data) => {
-        setUsers(data.users); // the data is being set to the users state variable
-        setIsLoading(false); // set isLoading to false after data is fetched to hide the loading message
-      });
+    fetch("https://fooapi.com/api/users")
+      .then((res) => {
+        // console.log(res);
+
+        // If Response Is Not Ok
+        // eslint-disable-next-line no-constant-condition
+        if (!res.ok) {
+          // Create Error Object
+          throw new Error("Failed To Load Users");
+        }
+
+        return res.json();
+      })
+
+      .then((data) => setUsers(data.data))
+
+      .catch((problem) => {
+        console.log(problem);
+        console.log(typeof problem);
+        console.log(problem.message);
+
+        setError(problem.message);
+      })
+
+      .finally(() => setIsLoading(false));
   }, []);
 
   return (
     <>
       <h1>Users</h1>
-      {isLoading && <p>Data is Loading...</p>}
+
+      {isLoading && <p>Users Is Loading ...</p>}
+
+      {error && <p>Error: {error}</p>}
+
       <div>
         {users.map((user) => (
           <div key={user.id}>
-            <h2>{user.firstName}</h2>
+            <h2>{user.name}</h2>
             <p>Age: {user.age}</p>
+            <p>Gender: {user.gender}</p>
           </div>
         ))}
       </div>
