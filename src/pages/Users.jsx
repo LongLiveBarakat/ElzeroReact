@@ -1,6 +1,14 @@
-import users from "../data/users";
+import { useEffect, useState } from "react";
 
 function Users() {
+  const [users, setUsers] = useState([]);
+
+  useEffect(() => {
+    fetch("https://dummyjson.com/users")
+      .then((Response) => Response.json())
+      .then((data) => setUsers(data.users));
+  }, []);
+
   return (
     <>
       <h1>Users</h1>
