@@ -8,7 +8,13 @@ function Login() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [loggedUser, setLoggedUser] = useState(null);
+  // saving the logged user in local storage to persist the login state across page reloads
+  const [loggedUser, setLoggedUser] = useState(() => {
+    const savedUser = localStorage.getItem("loggedUSer");
+    console.log(savedUser);
+    console.log(JSON.parse(savedUser));
+    return savedUser ? JSON.parse(savedUser) : null;
+  });
   const [showPassword, setShowPassword] = useState(false);
 
   function handleSubmit(e) {
@@ -29,7 +35,15 @@ function Login() {
         if (!res.ok) throw new Error("Failed To Login");
         return res.json();
       })
-      .then((data) => setLoggedUser(data))
+      .then((data) => {
+        const user = {
+          id: data.id,
+          firstName: data.firstName,
+        };
+        // save data to local storage
+        localStorage.setItem("loggedUSer", JSON.stringify(user));
+        setLoggedUser(user);
+      })
       .catch((problem) => setError(problem.message))
       .finally(() => setIsLoading(false));
   }
