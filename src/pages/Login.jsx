@@ -1,11 +1,15 @@
 import { useState } from "react";
 import "./login.css";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faEye, faEyeSlash } from "@fortawesome/free-solid-svg-icons";
 
 function Login() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [loggedUser, setLoggedUser] = useState(null);
+  const [showPassword, setShowPassword] = useState(false);
 
   function handleSubmit(e) {
     e.preventDefault();
@@ -25,9 +29,21 @@ function Login() {
         if (!res.ok) throw new Error("Failed To Login");
         return res.json();
       })
-      .then(console.log)
+      .then((data) => setLoggedUser(data))
       .catch((problem) => setError(problem.message))
       .finally(() => setIsLoading(false));
+  }
+
+  if (loggedUser) {
+    return (
+      <div className="login-page">
+        <div className="login-form">
+          <div className="login-heading">
+            <h1>Welcome Back {loggedUser.firstName}</h1>
+          </div>
+        </div>
+      </div>
+    );
   }
 
   return (
@@ -50,14 +66,24 @@ function Login() {
         </div>
         <div className="login-field">
           <label htmlFor="password">Password</label>
-          <input
-            type="password"
-            id="password"
-            autoComplete="current-password"
-            placeholder="Enter Your Password"
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-          />
+          <div className="password-wrapper">
+            <input
+              type={showPassword ? "text" : "password"}
+              id="password"
+              autoComplete="current-password"
+              placeholder="Enter Your Password"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+            />
+            <button
+              type="button"
+              className="toggle-password"
+              onClick={() => setShowPassword((prev) => !prev)}
+              aria-label={showPassword ? "Hide password" : "Show password"}
+            >
+              <FontAwesomeIcon icon={showPassword ? faEyeSlash : faEye} />
+            </button>
+          </div>
         </div>
         {error && <p className="login-error">{error}</p>}
         <button className="login-button" type="submit" disabled={isLoading}>
